@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>运动打卡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #000;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .image-container {
+            width: 100%;
+            position: relative;
+            line-height: 0;
+        }
+
+        .full-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .clickable-area {
+            position: absolute;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        #go-exercise-btn {
+            left: 5%;
+            top: 21%;
+            width: 22%;
+            height: 5.5%;
+        }
+
+        #back-btn {
+            left: 0%;
+            top: 1%;
+            width: 35%;
+            height: 6%;
+        }
+    </style>
+</head>
+<body>
+    <div id="page1" class="page active">
+        <div class="image-container">
+            <img src="image1.jpg" alt="运动首页" class="full-image" id="img1">
+            <div id="go-exercise-btn" class="clickable-area"></div>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="image-container">
+            <img src="image2.jpg" alt="跑步详情" class="full-image" id="img2">
+            <div id="back-btn" class="clickable-area"></div>
+        </div>
+    </div>
+
+    <script>
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const goExerciseBtn = document.getElementById('go-exercise-btn');
+        const backBtn = document.getElementById('back-btn');
+
+        function showPage1() {
+            page1.classList.add('active');
+            page2.classList.remove('active');
+            page2.scrollTop = 0;
+        }
+
+        function showPage2() {
+            page2.classList.add('active');
+            page1.classList.remove('active');
+        }
+
+        goExerciseBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage2();
+        });
+
+        backBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            showPage1();
+        });
+
+        window.addEventListener('popstate', function() {
+            if (page2.classList.contains('active')) {
+                showPage1();
+            }
+        });
+    </script>
+</body>
+</html>
